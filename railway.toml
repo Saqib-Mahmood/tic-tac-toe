@@ -1,0 +1,12 @@
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+startCommand = "python app.py"
+
+[[services]]
+httpPort = 5000
+processes = ["app"]
+
+[env]
+FLASK_ENV = "production"

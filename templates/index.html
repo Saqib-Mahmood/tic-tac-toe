@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Multiplayer Tic-Tac-Toe</h1>
+        
+        <!-- Player Setup -->
+        <div id="setup-screen" class="screen">
+            <div class="setup-form">
+                <h2>Welcome!</h2>
+                <input type="text" id="player-name" placeholder="Enter your name" maxlength="20">
+                <div class="button-group">
+                    <button id="create-room-btn" class="btn btn-primary">Create Room</button>
+                    <button id="join-room-btn" class="btn btn-secondary">Join Room</button>
+                    <button id="show-rooms-btn" class="btn btn-info">Browse Rooms</button>
+                </div>
+            </div>
+            
+            <!-- Join Room Modal -->
+            <div id="join-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h3>Join Room</h3>
+                    <input type="text" id="room-id-input" placeholder="Enter Room ID">
+                    <div class="modal-buttons">
+                        <button id="confirm-join-btn" class="btn btn-primary">Join</button>
+                        <button id="cancel-join-btn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rooms List Modal -->
+            <div id="rooms-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h3>Available Rooms</h3>
+                    <div id="rooms-list"></div>
+                    <div class="modal-buttons">
+                        <button id="refresh-rooms-btn" class="btn btn-info">Refresh</button>
+                        <button id="close-rooms-btn" class="btn btn-secondary">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-info">
+                <div class="player-info">
+                    <span id="player-symbol"></span>
+                    <span id="player-name-display"></span>
+                </div>
+                <div class="room-info">
+                    Room: <span id="room-id-display"></span>
+                </div>
+                <div class="turn-info">
+                    <span id="current-turn"></span>
+                </div>
+            </div>
+            
+            <div class="game-board">
+                <div class="board" id="board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+            </div>
+            
+            <div class="game-controls">
+                <button id="reset-game-btn" class="btn btn-warning">Reset Game</button>
+                <button id="leave-room-btn" class="btn btn-danger">Leave Room</button>
+            </div>
+            
+            <div class="players-list">
+                <h3>Players in Room</h3>
+                <div id="players-display"></div>
+            </div>
+        </div>
+        
+        <!-- Game Over Modal -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="game-result"></h2>
+                <div class="modal-buttons">
+                    <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+                    <button id="leave-game-btn" class="btn btn-secondary">Leave Room</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Messages -->
+        <div id="messages" class="messages"></div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
